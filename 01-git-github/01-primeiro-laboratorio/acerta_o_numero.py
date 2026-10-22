@@ -17,6 +17,7 @@ while True:
     else:
         print("="*20)
         print(f"Acertou o número em {count} tentativas")
+        break
 
     count += 1
 
