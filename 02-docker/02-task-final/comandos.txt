@@ -1,0 +1,83 @@
+Aluno: Kaique Silva Sousa
+Aula: 26/10/2026 - Docker
+
+CRONOLOGIA DOS COMANDOS USADOS:
+
+========= BAIXAR IMAGEM =========
+
+$ docker pull docker/welcome-to-docker
+
+Esse comando serve para fazer o dowload de uma imagem guardada em algum registry,
+nesse caso o DockerHub, para isso é nescessários passar o nome da imagem, e dependendo,
+a versão desejada dela
+
+========= CRIAR UM CONTAINER =========
+
+docker run --detach --name welcome --publish 8080:80 docker/welcome-to-docker
+
+Esse comando cria um container e sobe ele, os parâmetros passados com "--" são para rodar 
+o container em segundo plano, nomear o container e mapear a porta onde o processo roda respectivamente.
+E no final, o nome da imagem a ser criado o container
+
+========= REMOVER UM CONTAINER =========
+
+$ docker rm --force welcome
+
+Esse comando remove o container chamado "welcome". A opção "--force" também
+permite removê-lo enquanto está em execução. A imagem continua salva no computador.
+
+========= BAIXAR O PROJETO =========
+
+$ git clone https://github.com/docker/getting-started-todo-app
+$ cd getting-started-todo-app
+
+O comando "git clone" baixa uma cópia do projeto para o computador.
+
+========= INICIAR A APLICAÇÃO COM DOCKER COMPOSE =========
+
+$ docker compose up --build --detach
+
+Esse comando inicia os serviços definidos no arquivo "compose.yaml". A opção
+"--build" constrói as imagens necessárias e "--detach" deixa os containers
+rodando em segundo plano.
+
+========= LISTAR OS CONTAINERS DO COMPOSE =========
+
+$ docker compose ps
+
+Exibe os containers iniciados pelo Docker Compose e seus estados.
+
+========= CONSTRUIR UMA IMAGEM =========
+
+$ docker build --tag kahiss/getting-started-todo-app .
+
+Constrói uma imagem a partir do Dockerfile da pasta atual. A opção "--tag"
+define o nome da imagem, o nome antes de "/" indica o usuário do dockerhub e depois dela o nome da imagem,
+podendo ter a versão indicada depois de ":", por padrão a versão fica "latest"
+O ponto indica que os arquivos usados estão na pasta atual.
+
+========= EXECUTAR A IMAGEM CRIADA =========
+
+$ docker run --detach --name todo --publish 8080:3000 kahiss/getting-started-todo-app
+
+Cria e inicia um container chamado "todo" com a imagem construída. O mapeamento
+"8080:3000" disponibiliza a porta 3000 do container na porta 8080 do computador.
+
+========= ENVIAR A IMAGEM PARA O DOCKER HUB =========
+
+$ docker login
+$ docker push kahiss/getting-started-todo-app
+
+O comando "docker login" autentica sua conta no Docker Hub, te redirecionando para uma
+página onde você coloca o código gerado no terminal para autenticar. Em seguida,
+"docker push" envia a imagem para o repositório correspondente.
+
+========= LIMPAR OS CONTAINERS =========
+
+$ docker rm --force todo
+$ docker compose down --volumes
+
+O primeiro comando remove o container "todo". O segundo encerra e remove os
+containers e recursos da aplicação Compose; "--volumes" também remove os volumes
+de dados associados.
+
