@@ -13,7 +13,7 @@ public class Main {
         PRODUTOS.add(new ProdutoFisico("Frot Power da Philips Wallita", 2500.50, 120.5, 2));
         PRODUTOS.add(new ProdutoDigital("Projeto Hail Mary", 50, 5));
         PRODUTOS.add(new TamanhoArquivoMB("Bucket-DBC", 0.50, 0.20));
-        PRODUTOS.add(new ProdutoPromocional("Banana maçã", 12, 50));
+        PRODUTOS.add(new ProdutoPromocional("Banana maçã", 12, 10));
 
         System.out.println("=============== Catálogo de Produtos  =============== ");
         for (Produto produto: PRODUTOS) {
