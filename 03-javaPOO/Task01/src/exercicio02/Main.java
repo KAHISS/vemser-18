@@ -8,7 +8,7 @@ public class Main {
 
     public static final List<Veiculo> VEICULOS = new ArrayList<>();
     public static final double ALIQUOTA = 3.5;
-    public static final int QUANTIDADE_VEICULOS = 1;
+    public static final int QUANTIDADE_VEICULOS = 2;
 
     public static void main(String[] args) {
         Scanner ler = new Scanner(System.in);
