@@ -39,7 +39,7 @@ public class Carro extends Veiculo{
     @Override
     public void calcularImposto(double aliquota) {
         // So para demonstrar o polimorfismo já que o imposto para carros e caminhõws segue o mesmo cálculo
-        System.out.println("Imposto sobre o carro cálculado");
+        System.out.println("Imposto sobre o caminhão cálculado sobre " + aliquota + " de aliquota");
         System.out.println("Valor: " + (getPrecoBase() * (aliquota / 100)));;
     }
 }

@@ -7,7 +7,8 @@ import java.util.Scanner;
 public class Main {
 
     public static final List<Veiculo> VEICULOS = new ArrayList<>();
-    public static final double ALIQUOTA = 3.5;
+    public static final double ALIQUOTA_CARRO = 3.5;
+    public static final double ALIQUOTA_CAMINHAO = 2.5;
     public static final int QUANTIDADE_VEICULOS = 2;
 
     public static void main(String[] args) {
@@ -64,7 +65,9 @@ public class Main {
         for (Veiculo veiculo: VEICULOS) {
             veiculo.exibirInformacoes();
             System.out.println(" ================================= ");
-            veiculo.calcularImposto(ALIQUOTA);
+            // o instanceof compara se um objeto é uma instâmcia de uma classe
+            veiculo.calcularImposto((veiculo instanceof Carro) ? ALIQUOTA_CARRO: ALIQUOTA_CAMINHAO);
+            System.out.println(" ================================= ");
         }
     }
 }
