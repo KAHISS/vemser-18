@@ -37,9 +37,19 @@ public class Carro extends Veiculo{
     }
 
     @Override
-    public void calcularImposto(double aliquota) {
-        // So para demonstrar o polimorfismo já que o imposto para carros e caminhõws segue o mesmo cálculo
-        System.out.println("Imposto sobre o caminhão cálculado sobre " + aliquota + " de aliquota");
-        System.out.println("Valor: " + (getPrecoBase() * (aliquota / 100)));;
+    public void calcularImposto() {
+        if (quantidadePortas % 2 == 0){
+            if (temArCondicionado) {
+                double calculo = getPrecoBase() + 150;
+                System.out.println("Valor de imposto a ser pago com ar condicionado é de: " + calculo);
+            } else {
+                double calculo = getPrecoBase();
+                System.out.println("Valor de imposto a ser pago sem ar condicionado é de: " + calculo);
+            }
+
+        } else {
+            double calculo = getPrecoBase() + 500;
+            System.out.println("Carro irregular! multa mais imposto: " + calculo);
+        }
     }
 }

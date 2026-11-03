@@ -36,9 +36,9 @@ public class Veiculo {
         System.out.println("Preço base: " + precoBase);
     }
 
-    public void calcularImposto(double aliquota) {
-        // So para demonstrar o polimorfismo já que o imposto para carros e caminhõws segue o mesmo cálculo
+    public void calcularImposto() {
+        // o imposto e calculado com 25% como base
         System.out.println("Imposto sobre o veículo cálculado");
-        System.out.println("Valor: " + (getPrecoBase() * (aliquota / 100)));;
+        System.out.println("Valor: " + (getPrecoBase() * (25 / 100)));;
     }
 }
