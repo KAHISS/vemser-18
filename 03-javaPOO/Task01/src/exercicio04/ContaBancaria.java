@@ -41,7 +41,11 @@ public class ContaBancaria {
     }
 
     public void sacar(double valor) {
-        saldo -= valor;
-        System.out.println("Saque realizado com sucesso");
+        if (saldo >= valor) {
+            saldo -= valor;
+            System.out.println("Saque realizado com sucesso");
+        } else {
+            System.out.println("Saldo insuficiente");
+        }
     }
 }

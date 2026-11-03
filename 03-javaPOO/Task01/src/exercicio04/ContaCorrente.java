@@ -18,7 +18,6 @@ public class ContaCorrente extends ContaBancaria {
 
         if (valor <= limiteTotal) {
             super.sacar(valor);
-            System.out.println("Saque realizado com sucesso.");
         } else {
             System.out.println("Saldo e limite de cheque especial insuficientes.");
         }

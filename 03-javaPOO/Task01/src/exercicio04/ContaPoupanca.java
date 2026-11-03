@@ -7,11 +7,7 @@ public class ContaPoupanca extends ContaBancaria{
 
     @Override
     public void sacar(double valor) {
-        if (getSaldo() >= valor) {
-            super.sacar(valor);
-        } else {
-            System.out.println("Saldo insuficiente");
-        }
+        super.sacar(valor);
     }
 
     public void renderRendimento(double taxa) {
