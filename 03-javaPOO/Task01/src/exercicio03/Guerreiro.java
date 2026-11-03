@@ -4,8 +4,8 @@ public class Guerreiro extends Personagem{
     // A armadura será usada para calcular absorção de dano
     public double armadura;
 
-    public Guerreiro(String nome, int nivel, double armadura) {
-        super(nome, nivel);
+    public Guerreiro(String nome, double vida, int nivel, double armadura) {
+        super(nome, vida, nivel);
         this.armadura = armadura;
     }
 

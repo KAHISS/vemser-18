@@ -3,8 +3,8 @@ package exercicio03;
 public class Mago extends Personagem {
     private int mana;
 
-    public Mago(String nome, int nivel, int mana) {
-        super(nome, nivel);
+    public Mago(String nome, double vida, int nivel, int mana) {
+        super(nome, vida, nivel);
         this.mana = mana;
     }
 

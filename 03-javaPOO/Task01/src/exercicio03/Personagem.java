@@ -5,9 +5,9 @@ public class Personagem {
     private double vida;
     private int nivel;
 
-    public Personagem(String nome, int nivel) {
+    public Personagem(String nome, double vida, int nivel) {
         this.nome = nome;
-        this.vida = 100;
+        this.vida = vida;
         this.nivel = nivel;
     }
 
