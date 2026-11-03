@@ -53,8 +53,7 @@ public class Main {
                     System.out.print("Valor do camarote: ");
                     double valorCamarote = ler.nextDouble();
                     ler.nextLine();
-                    System.out.print("Tem open bar? (s/n): ");
-                    ler.nextLine();
+
                     System.out.println("Possui Open Bar (s/n): ");
                     String escolha = ler.next();
                     boolean temOpenBar = escolha.equalsIgnoreCase("s");
