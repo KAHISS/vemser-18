@@ -1,5 +1,6 @@
 package exercicio05;
 
+import java.util.Locale;
 import java.util.Scanner;
 
 public class Main {
@@ -8,6 +9,7 @@ public class Main {
     private static Scanner ler = new Scanner(System.in);
 
     public static void main(String[] args) {
+        ler.useLocale(Locale.US);
         System.out.println("========== MEU IMÓVEIS ==========");
         for (int i = 0; i < IMOVEIS.length; i++) {
             System.out.println("Escolha 1 para apartamento ou 2 para casa");
@@ -23,10 +25,10 @@ public class Main {
             System.out.println("Endereço: ");
             String endereco = ler.nextLine();
 
-            System.out.println("Área total: ");
+            System.out.println("Área total (ex: 0.00): ");
             double areaTotal = ler.nextDouble();
 
-            System.out.println("Valor base de aluguel: ");
+            System.out.println("Valor base de aluguel (ex: 0.00): ");
             double valorBaseAluguel = ler.nextDouble();
 
             switch (tipo) {
@@ -34,13 +36,13 @@ public class Main {
                     System.out.println("Número andar: ");
                     int numeroAndar = ler.nextInt();
 
-                    System.out.println("Valor do condomínio: ");
+                    System.out.println("Valor do condomínio (ex: 0.00): ");
                     double valorCondominio = ler.nextDouble();
 
                     IMOVEIS[i] = new Apartamento(endereco, areaTotal, valorBaseAluguel, numeroAndar, valorCondominio);
                     break;
                 case 2:
-                    System.out.println("Tamanho do quintal: ");
+                    System.out.println("Tamanho do quintal (ex: 0.00): ");
                     double tamanhoQuintal = ler.nextDouble();
 
                     System.out.println("Possui piscina (s/n): ");
