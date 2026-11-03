@@ -1,31 +1,32 @@
 package exercicio01;
 
 public class ProdutoDigital extends Produto{
-    private double taxaServico;
+    private double tamanhoArquivoMB;
 
-    public ProdutoDigital(String nome, double precoBase, double taxaServico) {
+    public ProdutoDigital(String nome, double precoBase, double tamanhoArquivoMB) {
         super(nome, precoBase);
-        this.taxaServico = taxaServico;
+        this.tamanhoArquivoMB = tamanhoArquivoMB;
     }
 
     public double getTaxaServico() {
-        return taxaServico;
+        return tamanhoArquivoMB;
     }
 
-    public void setTaxaServico(double taxaServico) {
-        this.taxaServico = taxaServico;
+    public void setTaxaServico(double tamanhoArquivoMB) {
+        this.tamanhoArquivoMB = tamanhoArquivoMB;
     }
 
     @Override
     public double calcularPreçoFinal() {
-        return getPrecoBase() + taxaServico;
+        // o preço e calculado adicionando 15 centavos para cada MB do arquivo
+        return getPrecoBase() + (tamanhoArquivoMB * 0.15);
     }
 
     @Override
     public String toString() {
         return "Nome: " + getNome() + "\n" +
                 "Preço base: " + getPrecoBase() + "\n" +
-                "Taxa de serviço: " + taxaServico + "\n" +
+                "Taxa do: " + tamanhoArquivoMB + "\n" +
                 "Valor total: " + calcularPreçoFinal();
     }
 }
