@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Conheça a VivaLume, uma marca fictícia que acredita em cuidado próximo, prevenção e bem-estar em todas as fases da vida.">
+  <title>VivaLume Saúde — cuidado que acompanha você</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <div class="accessibility-bar">
+    <div class="container accessibility-inner" role="group" aria-label="Opções de acessibilidade">
+      <span class="accessibility-label">Acessibilidade</span>
+      <button id="aumentar-fonte" type="button" aria-label="Aumentar tamanho do texto">A+</button>
+      <button id="diminuir-fonte" type="button" aria-label="Diminuir tamanho do texto">A-</button>
+      <button id="alternar-visual" type="button" aria-pressed="false" aria-label="Alternar alto contraste">
+        Alto contraste
+      </button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="VivaLume Saúde — início">
+        <img src="img/logo.png" alt="" width="48" height="48">
+        <span>VivaLume</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#cuidado">Nosso cuidado</a></li>
+          <li><a href="pages/planos.html">Planos</a></li>
+          <li><a href="#historia">Nossa história</a></li>
+          <li><a href="pages/contato.html#solicitacao">Fale conosco</a></li>
+        </ul>
+      </nav>
+      <a class="button header-cta" href="pages/planos.html">Conheça os planos</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <img class="hero-art" src="img/banner.webp" alt="Um homem, uma menina e uma mulher sorrindo juntas em um parque."
+        width="2688" height="1512">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Saúde com mais leveza</p>
+          <h1 id="hero-title">Seu bem-estar merece <span>brilhar todos os dias.</span></h1>
+          <p class="hero-copy">
+            Cuidado de verdade, pertinho de você. Com a VivaLume, fica mais fácil
+            cuidar da saúde em cada fase da vida.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="pages/planos.html">Conheça os planos</a>
+            <a class="button button-secondary" href="#cuidado">Descubra o cuidado</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section benefits" id="cuidado" aria-labelledby="care-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Cuidado que faz sentido</p>
+          <h2 id="care-title">Saúde boa é saúde que cabe na sua rotina.</h2>
+          <p>Conte com apoio próximo para cuidar de você por inteiro, sem complicar.</p>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit-card">
+            <span class="benefit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"
+                focusable="false">
+                <path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z" />
+                <path d="M8 12h2l1.2-2.5L13 15l1.2-3H16" />
+              </svg>
+            </span>
+            <h3>Gente que cuida de gente</h3>
+            <p>Uma rede de profissionais preparada para acompanhar você com atenção e acolhimento.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="benefit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"
+                focusable="false">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M8 21h8M12 19v2M8 11h2l1.2-2L13 14l1.2-3H16" />
+              </svg>
+            </span>
+            <h3>Consulta sem sair de casa</h3>
+            <p>Praticidade para conversar com profissionais por teleconsulta, onde você estiver.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="benefit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"
+                focusable="false">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2M8 2v3M16 2v3" />
+              </svg>
+            </span>
+            <h3>Mais prevenção, sempre</h3>
+            <p>Incentivo ao cuidado preventivo para você olhar para sua saúde com mais tranquilidade.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story" id="historia" aria-labelledby="story-title">
+      <div class="container story-grid">
+        <div class="story-intro">
+          <p class="eyebrow">Nossa história</p>
+          <h2 id="story-title">Tudo começou com uma pergunta: e se cuidar pudesse ser mais humano?</h2>
+        </div>
+        <div class="story-copy">
+          <p>
+            A VivaLume nasceu da vontade de imaginar um jeito mais próximo de cuidar.
+            Um jeito que começa pela escuta e entende que bem-estar não se resume a uma
+            consulta: também está na prevenção, na informação clara e no apoio do dia a dia.
+          </p>
+          <p>
+            Por isso, criamos uma marca que acredita em relações humanas e em cuidado
+            acessível em cada fase da vida. A tecnologia aproxima, os profissionais acolhem
+            e cada conversa ajuda a iluminar o próximo passo.
+          </p>
+          <blockquote class="story-quote">
+            <p>Mais do que cuidar da saúde, queremos ajudar cada pessoa a viver com mais tranquilidade.</p>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="sobre" aria-labelledby="closing-title">
+      <div class="container">
+        <h2 id="closing-title">Seu próximo passo pode ser cuidar melhor de você.</h2>
+        <p>Com a VivaLume, o cuidado começa com uma conversa. Vamos juntos?</p>
+        <a class="button" id="contato" href="pages/contato.html#solicitacao">Fale com a VivaLume</a>
+      </div>
+    </section>
+  </main>
+
+  <button class="image-filter-button" id="btn-filtro-imagem" type="button" aria-pressed="false">
+    Filtro da imagem: Original
+  </button>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-identity">
+        <p class="footer-name">VivaLume Saúde</p>
+        <p>&copy; <span id="year"></span> VivaLume Saúde. Todos os direitos reservados.</p>
+        <p class="footer-demo">Marca fictícia para fins educacionais; não presta atendimento real.</p>
+      </div>
+      <div class="footer-channels" aria-labelledby="footer-channels-title">
+        <h2 id="footer-channels-title">Informações e canais</h2>
+        <address>
+          <p><strong>Ouvidoria (canal demonstrativo):</strong>
+            <a href="mailto:ouvidoria@vivalume.example">ouvidoria@vivalume.example</a>
+          </p>
+        </address>
+        <p class="footer-demo">O endereço de ouvidoria é ilustrativo e não recebe mensagens.</p>
+        <p><strong>Emergência médica no Brasil:</strong> ligue <a href="tel:192">192 (SAMU)</a> ou procure o serviço de
+          urgência local. Este canal não é operado pela VivaLume.</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>

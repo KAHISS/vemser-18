@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Entre em contato com a VivaLume Saúde e conheça os canais demonstrativos de atendimento.">
+    <title>Contato VivaLume — estamos aqui para ouvir</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/script.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+    <div class="accessibility-bar">
+        <div class="container accessibility-inner" role="group" aria-label="Opções de acessibilidade">
+            <span class="accessibility-label">Acessibilidade</span>
+            <button id="aumentar-fonte" type="button" aria-label="Aumentar tamanho do texto">A+</button>
+            <button id="diminuir-fonte" type="button" aria-label="Diminuir tamanho do texto">A-</button>
+            <button id="alternar-visual" type="button" aria-pressed="false" aria-label="Alternar alto contraste">
+                Alto contraste
+            </button>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="../index.html" aria-label="VivaLume Saúde — página inicial">
+                <img src="../img/logo.png" alt="" width="48" height="48">
+                <span>VivaLume</span>
+            </a>
+            <nav class="main-nav" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="../index.html#inicio">Início</a></li>
+                    <li><a href="../index.html#cuidado">Nosso cuidado</a></li>
+                    <li><a href="planos.html">Planos</a></li>
+                    <li><a href="../index.html#historia">Nossa história</a></li>
+                </ul>
+            </nav>
+            <a class="button header-cta" href="#solicitacao">Fale com a gente</a>
+        </div>
+    </header>
+
+    <main id="conteudo">
+        <section class="contact-intro" aria-labelledby="contact-title">
+            <div class="container">
+                <p class="eyebrow">Contato VivaLume</p>
+                <h1 id="contact-title">Estamos aqui para ouvir você.</h1>
+                <p>Uma conversa pode ser o primeiro passo para cuidar com mais tranquilidade.</p>
+            </div>
+        </section>
+
+        <section class="section contact-section" id="canais" aria-labelledby="channels-title">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Como podemos ajudar?</p>
+                    <h2 id="channels-title">Escolha por onde começar.</h2>
+                    <p>Conheça nossos canais demonstrativos e encontre as informações que procura.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <article class="contact-card" aria-labelledby="email-title">
+                        <span class="benefit-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                aria-hidden="true" focusable="false">
+                                <rect x="3" y="5" width="18" height="14" rx="2" />
+                                <path d="m4 7 8 6 8-6" />
+                            </svg>
+                        </span>
+                        <h3 id="email-title">Escreva para a gente</h3>
+                        <p>Para dúvidas sobre cuidado, prevenção ou sobre as opções demonstrativas da VivaLume.</p>
+                        <address>
+                            <a href="mailto:oi@vivalume.example">oi@vivalume.example</a>
+                        </address>
+                        <a class="button" href="mailto:oi@vivalume.example">Enviar e-mail</a>
+                    </article>
+
+                    <article class="contact-card" aria-labelledby="plans-contact-title">
+                        <span class="benefit-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                aria-hidden="true" focusable="false">
+                                <path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z" />
+                                <path d="m9 12 2 2 4-4" />
+                            </svg>
+                        </span>
+                        <h3 id="plans-contact-title">Quer conhecer as opções?</h3>
+                        <p>Veja os planos fictícios e descubra qual proposta combina mais com o seu momento.</p>
+                        <a class="button" href="planos.html">Conheça os planos</a>
+                    </article>
+                </div>
+
+                <div class="contact-form-area" id="solicitacao">
+                    <div class="contact-form-heading">
+                        <p class="eyebrow">Estamos à disposição</p>
+                        <h2 id="form-title">Solicite uma proposta ou atendimento.</h2>
+                        <p id="form-description">
+                            Preencha os dados essenciais para que a equipe possa entender como ajudar.
+                        </p>
+                    </div>
+
+                    <form class="contact-form" id="contact-form" method="post" aria-labelledby="form-title"
+                        aria-describedby="form-description">
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label for="nome">Nome completo <span aria-hidden="true">*</span></label>
+                                <input id="nome" name="nome" type="text" autocomplete="name" required
+                                    aria-required="true" aria-describedby="nome-ajuda"
+                                    placeholder="Digite seu nome aqui">
+                                <p class="form-help" id="nome-ajuda">Informe seu nome completo.</p>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="email">E-mail <span aria-hidden="true">*</span></label>
+                                <input id="email" name="email" type="email" autocomplete="email" required
+                                    aria-required="true" aria-describedby="email-ajuda"
+                                    placeholder="Digite seu e-mail aqui">
+                                <p class="form-help" id="email-ajuda">Use um endereço válido, como nome@exemplo.com.</p>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="telefone">Telefone (opcional)</label>
+                                <input id="telefone" name="telefone" type="tel" autocomplete="tel"
+                                    aria-describedby="telefone-ajuda" placeholder="Digite seu telefone aqui">
+                                <p class="form-help" id="telefone-ajuda">Opcional. Inclua o código de área se preferir.
+                                </p>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="tipo-solicitacao">Como podemos ajudar? <span
+                                        aria-hidden="true">*</span></label>
+                                <select id="tipo-solicitacao" name="tipo-solicitacao" required aria-required="true"
+                                    aria-describedby="tipo-ajuda">
+                                    <option value="" selected disabled>Selecione uma opção</option>
+                                    <option value="proposta">Quero solicitar uma proposta</option>
+                                    <option value="beneficiario">Já sou beneficiário e preciso de atendimento</option>
+                                </select>
+                                <p class="form-help" id="tipo-ajuda">Escolha o motivo principal do contato.</p>
+                            </div>
+
+                            <div class="form-field form-field-full">
+                                <label for="mensagem">Mensagem <span aria-hidden="true">*</span></label>
+                                <textarea id="mensagem" name="mensagem" rows="5" maxlength="1000"
+                                    aria-describedby="mensagem-ajuda" aria-required="true" required
+                                    placeholder="Escreva sobre o que podemos ajudar"></textarea>
+                                <p class="form-help" id="mensagem-ajuda">
+                                    Não informe dados clínicos, CPF, senhas ou números completos de documentos.
+                                </p>
+                            </div>
+                        </div>
+
+                        <button class="button" type="submit">Enviar solicitação</button>
+                        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="closing" aria-labelledby="story-title">
+            <div class="container">
+                <h2 id="story-title">Cuidado próximo começa com escuta e informação.</h2>
+                <p>Conheça a ideia que inspirou a VivaLume.</p>
+                <a class="button" href="../index.html#historia">Leia nossa história</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-identity">
+                <p class="footer-name">VivaLume Saúde</p>
+                <p>&copy; <span id="year"></span> VivaLume Saúde. Todos os direitos reservados.</p>
+                <p class="footer-demo">Marca fictícia para fins educacionais; não presta atendimento real.</p>
+            </div>
+            <div class="footer-channels" aria-labelledby="footer-channels-title">
+                <h2 id="footer-channels-title">Informações e canais</h2>
+                <address>
+                    <p><strong>Ouvidoria (canal demonstrativo):</strong>
+                        <a href="mailto:ouvidoria@vivalume.example">ouvidoria@vivalume.example</a>
+                    </p>
+                </address>
+                <p class="footer-demo">O endereço de ouvidoria é ilustrativo e não recebe mensagens.</p>
+                <p><strong>Emergência médica no Brasil:</strong> ligue <a href="tel:192">192 (SAMU)</a> ou procure o
+                    serviço de urgência local. Este canal não é operado pela VivaLume.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
