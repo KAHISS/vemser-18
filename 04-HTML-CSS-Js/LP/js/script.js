@@ -1,3 +1,107 @@
+// EducAI — barra de acessibilidade (tamanho da fonte, alto contraste, imagens P&B)
+// Preferências salvas em localStorage na chave "educai:acessibilidade": { fonte, contraste, pb }
+(function () {
+  "use strict";
+
+  var CHAVE = "educai:acessibilidade";
+  var TAMANHOS = [87.5, 100, 112.5, 125, 137.5, 150]; // em % do tamanho padrão do navegador
+  var html = document.documentElement;
+
+  var btnMenos = document.getElementById("fonte-menos");
+  var btnPadrao = document.getElementById("fonte-padrao");
+  var btnMais = document.getElementById("fonte-mais");
+  var btnContraste = document.getElementById("alto-contraste");
+  var btnPB = document.getElementById("imagens-pb");
+  var status = document.getElementById("acessibilidade-status");
+  if (!btnMenos || !btnContraste || !btnPB) return;
+
+  function ler() {
+    try {
+      return JSON.parse(localStorage.getItem(CHAVE)) || {};
+    } catch (erro) {
+      return {};
+    }
+  }
+
+  function salvar(prefs) {
+    try {
+      localStorage.setItem(CHAVE, JSON.stringify(prefs));
+    } catch (erro) {
+      /* armazenamento bloqueado: a opção vale só até recarregar */
+    }
+  }
+
+  var prefs = ler();
+  var indice = TAMANHOS.indexOf(prefs.fonte || 100);
+  if (indice === -1) indice = 1;
+
+  function anunciar(texto) {
+    // limpa antes para o leitor de tela repetir mensagens iguais
+    status.textContent = "";
+    window.setTimeout(function () {
+      status.textContent = texto;
+    }, 50);
+  }
+
+  function aplicarFonte() {
+    var tamanho = TAMANHOS[indice];
+    html.style.fontSize = tamanho === 100 ? "" : tamanho + "%";
+    // aria-disabled (e não disabled) para o foco do teclado não se perder no limite
+    btnMenos.setAttribute("aria-disabled", indice === 0 ? "true" : "false");
+    btnMais.setAttribute("aria-disabled", indice === TAMANHOS.length - 1 ? "true" : "false");
+    btnPadrao.setAttribute("aria-disabled", tamanho === 100 ? "true" : "false");
+    prefs.fonte = tamanho;
+    salvar(prefs);
+  }
+
+  function alternar(botao, classe, chave, nome) {
+    var ativo = !html.classList.contains(classe);
+    html.classList.toggle(classe, ativo);
+    botao.setAttribute("aria-pressed", ativo ? "true" : "false");
+    prefs[chave] = ativo;
+    salvar(prefs);
+    anunciar(nome + (ativo ? " ativado." : " desativado."));
+  }
+
+  function limite(texto) {
+    anunciar(texto);
+  }
+
+  btnMenos.addEventListener("click", function () {
+    if (indice === 0) return limite("O texto já está no menor tamanho.");
+    indice--;
+    aplicarFonte();
+    anunciar("Tamanho do texto: " + TAMANHOS[indice].toString().replace(".", ",") + "%.");
+  });
+
+  btnMais.addEventListener("click", function () {
+    if (indice === TAMANHOS.length - 1) return limite("O texto já está no maior tamanho.");
+    indice++;
+    aplicarFonte();
+    anunciar("Tamanho do texto: " + TAMANHOS[indice].toString().replace(".", ",") + "%.");
+  });
+
+  btnPadrao.addEventListener("click", function () {
+    if (indice === 1) return limite("O texto já está no tamanho padrão.");
+    indice = 1;
+    aplicarFonte();
+    anunciar("Tamanho do texto padrão.");
+  });
+
+  btnContraste.addEventListener("click", function () {
+    alternar(btnContraste, "alto-contraste", "contraste", "Alto contraste");
+  });
+
+  btnPB.addEventListener("click", function () {
+    alternar(btnPB, "imagens-pb", "pb", "Imagens em preto e branco");
+  });
+
+  // Sincroniza os botões com o que o script do <head> já aplicou
+  btnContraste.setAttribute("aria-pressed", html.classList.contains("alto-contraste") ? "true" : "false");
+  btnPB.setAttribute("aria-pressed", html.classList.contains("imagens-pb") ? "true" : "false");
+  aplicarFonte();
+})();
+
 // EducAI — menu de seções (mobile) e destaque da seção visível
 (function () {
   "use strict";

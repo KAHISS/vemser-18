@@ -52,6 +52,7 @@ html {
 
 body {
   margin: 0;
+  overflow-wrap: break-word;
   font-family: var(--fonte);
   font-size: 1rem;
   line-height: 1.6;
@@ -195,15 +196,87 @@ a {
   background: var(--branco);
 }
 
+/* ---------- Barra de acessibilidade ---------- */
+.barra-acessibilidade {
+  background: var(--roxo-profundo);
+  color: var(--branco);
+}
+
+.barra-acessibilidade-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding-block: 0.375rem;
+}
+
+.barra-titulo {
+  display: none;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.barra-grupo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.375rem;
+}
+
+.barra-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 0.625rem;
+  background: transparent;
+  color: var(--branco);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* celular: rótulos curtos e botões fluindo juntos (2 linhas em vez de 3) */
+.rotulo-longo {
+  display: none;
+}
+
+.barra-grupo {
+  display: contents;
+}
+
+.barra-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.barra-btn[aria-pressed="true"] {
+  border-color: var(--laranja);
+  background: var(--laranja);
+  color: var(--roxo-profundo);
+}
+
+.barra-btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.barra-acessibilidade :focus-visible {
+  outline-color: var(--laranja);
+}
+
 /* ---------- Header ---------- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--branco);
   border-bottom: 1px solid var(--lavanda-borda);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 
 .header-inner {
@@ -412,6 +485,7 @@ html:not(.js) .menu ul {
 
 .hero-acoes {
   display: flex;
+  margin-bottom: 0;
   flex-wrap: wrap;
   gap: 1rem;
   margin-block: 1.75rem;
@@ -439,7 +513,7 @@ html:not(.js) .menu ul {
 
 /* Banner encostado na base da seção e sangrando até as bordas */
 .hero-figura {
-  margin-inline: -1.25rem;
+  margin: 0 -1.25rem;
 }
 
 .hero-figura img {
@@ -539,7 +613,9 @@ html:not(.js) .menu ul {
 
 .indicadores {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  margin-top: 0;
+  /* colunas automáticas: 2 no celular, 4 no desktop, 1 com a fonte bem ampliada */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
   gap: 1rem;
   margin-bottom: 2.5rem;
 }
@@ -556,6 +632,8 @@ html:not(.js) .menu ul {
 }
 
 .indicador-numero {
+  order: -1; /* número aparece em cima; no HTML vem depois do rótulo (dt antes de dd) */
+  margin: 0;
   color: var(--roxo);
   font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
   font-weight: 800;
@@ -691,11 +769,8 @@ html:not(.js) .menu ul {
 }
 
 .faq-resposta {
-  padding: 0 1.25rem 1.25rem;
-}
-
-.faq-resposta p {
   margin: 0;
+  padding: 0 1.25rem 1.25rem;
 }
 
 /* ---------- Formulário ---------- */
@@ -811,6 +886,10 @@ html:not(.js) .menu ul {
   display: none;
 }
 
+.form-status {
+  margin: 0;
+}
+
 .form-status:not(:empty) {
   margin-top: 1rem;
   padding: 0.875rem 1rem;
@@ -884,10 +963,35 @@ html:not(.js) .menu ul {
   font-size: 0.875rem;
 }
 
+.footer-copy small {
+  font-size: inherit;
+}
+
 /* =========================================================
    Tablet (≥ 48em / 768px)
    ========================================================= */
 @media (min-width: 48em) {
+  .barra-acessibilidade-inner {
+    justify-content: flex-end;
+    gap: 1rem;
+  }
+
+  .barra-titulo {
+    display: inline;
+  }
+
+  .barra-grupo {
+    display: flex;
+  }
+
+  .rotulo-longo {
+    display: inline;
+  }
+
+  .rotulo-curto {
+    display: none;
+  }
+
   .site-header .logo {
     height: 48px;
   }
@@ -903,10 +1007,6 @@ html:not(.js) .menu ul {
   .cards,
   .depoimentos {
     grid-template-columns: repeat(3, 1fr);
-  }
-
-  .indicadores {
-    grid-template-columns: repeat(4, 1fr);
   }
 
   .form-card {
@@ -1003,4 +1103,205 @@ html:not(.js) .menu ul {
   *::after {
     transition-duration: 0.01ms !important;
   }
+}
+
+/* =========================================================
+   Imagens em preto e branco
+   ========================================================= */
+/* versões da logo e do banner para o alto contraste: escondidas no modo normal */
+.logo-contraste,
+.banner-contraste {
+  display: none;
+}
+
+.imagens-pb main img {
+  filter: grayscale(1);
+}
+
+/* =========================================================
+   Modo alto contraste (fundo preto, texto branco, destaques amarelos)
+   Contraste: branco/preto 21:1 · amarelo #FFE600/preto 17:1
+   ========================================================= */
+.alto-contraste body {
+  background: #000;
+  color: #fff;
+}
+
+.alto-contraste .barra-acessibilidade,
+.alto-contraste .site-header,
+.alto-contraste .hero,
+.alto-contraste .secao,
+.alto-contraste .secao-lavanda,
+.alto-contraste .secao-roxa,
+.alto-contraste .site-footer,
+.alto-contraste .js .menu,
+.alto-contraste.js .menu {
+  background: #000;
+  color: #fff;
+}
+
+.alto-contraste .site-header,
+.alto-contraste .barra-acessibilidade,
+.alto-contraste .site-footer {
+  border-bottom: 2px solid #fff;
+}
+
+.alto-contraste .site-footer {
+  border-top: 2px solid #fff;
+}
+
+.alto-contraste .card,
+.alto-contraste .indicador,
+.alto-contraste .depoimento,
+.alto-contraste .faq details,
+.alto-contraste .form-card,
+.alto-contraste .aviso,
+.alto-contraste .hero-provas li,
+.alto-contraste .etiqueta,
+.alto-contraste .card-icone {
+  border: 2px solid #fff;
+  background: #000;
+  box-shadow: none;
+  color: #fff;
+}
+
+.alto-contraste h1,
+.alto-contraste h2,
+.alto-contraste h3,
+.alto-contraste strong,
+.alto-contraste blockquote,
+.alto-contraste label,
+.alto-contraste .faq summary,
+.alto-contraste .menu a,
+.alto-contraste .dica,
+.alto-contraste .form-obrigatorio,
+.alto-contraste .form-nota,
+.alto-contraste .depoimento-info,
+.alto-contraste .indicador-texto,
+.alto-contraste .card-rodape,
+.alto-contraste .hero-sub,
+.alto-contraste .footer-copy {
+  color: #fff;
+}
+
+.alto-contraste a,
+.alto-contraste .destaque,
+.alto-contraste .indicador-numero,
+.alto-contraste .etiqueta,
+.alto-contraste .card-icone,
+.alto-contraste .aviso svg,
+.alto-contraste .slogan,
+.alto-contraste .form-contador,
+.alto-contraste .btn-link {
+  color: #FFE600;
+}
+
+.alto-contraste .destaque {
+  background-image: linear-gradient(#FFE600, #FFE600);
+}
+
+.alto-contraste .menu a:hover {
+  background: #fff;
+  color: #000;
+}
+
+.alto-contraste .menu a[aria-current="true"] {
+  background: #000;
+  color: #FFE600;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.alto-contraste .btn-primario {
+  border: 2px solid #FFE600;
+  background: #FFE600;
+  color: #000;
+  box-shadow: none;
+}
+
+.alto-contraste .btn-primario:hover {
+  border-color: #fff;
+  background: #fff;
+}
+
+.alto-contraste .barra-btn,
+.alto-contraste .menu-toggle {
+  border: 2px solid #fff;
+  background: #000;
+  color: #fff;
+}
+
+.alto-contraste .barra-btn[aria-pressed="true"] {
+  border-color: #FFE600;
+  background: #FFE600;
+  color: #000;
+}
+
+.alto-contraste .skip-link {
+  background: #FFE600;
+  color: #000;
+}
+
+/* troca a logo pela versão branca/amarela (só é baixada quando o modo é ativado) */
+.alto-contraste .logo-padrao,
+.alto-contraste .banner-padrao {
+  display: none;
+}
+
+.alto-contraste .logo-contraste,
+.alto-contraste .banner-contraste {
+  display: block;
+}
+
+.alto-contraste .ponto {
+  background: #FFE600;
+}
+
+.alto-contraste .avatar {
+  border: 2px solid #fff;
+  background: #000;
+  color: #FFE600;
+}
+
+.alto-contraste .lista-check li::before {
+  background-color: #FFE600;
+}
+
+.alto-contraste .faq summary::after {
+  border: 1px solid #FFE600;
+  background: #000;
+  color: #FFE600;
+}
+
+.alto-contraste .campo input,
+.alto-contraste .campo select {
+  border-color: #fff;
+  background-color: #000;
+  color: #fff;
+}
+
+.alto-contraste .campo select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.alto-contraste .campo [aria-invalid="true"] {
+  border-color: #FF8A80;
+}
+
+.alto-contraste .erro {
+  color: #FF8A80;
+}
+
+.alto-contraste .form-status {
+  margin: 0;
+}
+
+.form-status:not(:empty) {
+  border: 2px solid #FFE600;
+  background: #000;
+  color: #FFE600;
+}
+
+.alto-contraste :focus-visible {
+  outline-color: #FFE600;
 }
