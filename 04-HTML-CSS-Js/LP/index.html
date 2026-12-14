@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      EducAI - Pré-vestibular com Inteligência Artificial para o ENEM
+    </title>
+    <meta
+      name="description"
+      content="A EducAI usa inteligência artificial para criar seu plano de estudos personalizado, tirar dúvidas a qualquer hora e preparar você para o ENEM e os principais vestibulares."
+    />
+    <meta name="theme-color" content="#632BDE" />
+    <meta
+      property="og:title"
+      content="EducAI — Pré-vestibular com Inteligência Artificial"
+    />
+    <meta
+      property="og:description"
+      content="Plano de estudos inteligente, tutor com IA e simulados com análise de desempenho para o ENEM e vestibulares."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" href="img/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script src="js/script.js" defer></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#inicio">
+          <img
+            class="logo"
+            src="img/logo-educai.webp"
+            alt="EducAI — voltar ao início"
+            width="143"
+            height="48"
+          />
+        </a>
+        <nav class="menu" id="menu" aria-label="Seções da página">
+          <ul role="list">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#beneficios">Benefícios</a></li>
+            <li><a href="#resultados">Resultados</a></li>
+            <li><a href="#faq">Dúvidas</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-acoes">
+          <a class="btn btn-primario btn-pequeno" href="#comecar"
+            >Começar agora</a
+          >
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="menu"
+          >
+            <span class="menu-toggle-barras" aria-hidden="true"></span>
+            <span class="sr-only">Abrir menu de seções</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <!-- HERO -->
+      <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+        <div class="container hero-grid">
+          <div class="hero-texto">
+            <p class="etiqueta etiqueta-branca">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"
+                  fill="currentColor"
+                />
+              </svg>
+              Pré-vestibular com Inteligência Artificial
+            </p>
+            <h1 id="hero-titulo">
+              Sua aprovação começa com um
+              <span class="destaque">estudo mais inteligente.</span>
+            </h1>
+            <p class="hero-sub">
+              A EducAI utiliza inteligência artificial para criar um plano de
+              estudos personalizado, tirar suas dúvidas e ajudar você a
+              conquistar sua vaga na universidade.
+            </p>
+            <div class="hero-acoes">
+              <a class="btn btn-primario btn-grande" href="#comecar"
+                >Quero começar agora <span aria-hidden="true">→</span></a
+              >
+            </div>
+            <ul
+              class="hero-provas"
+              aria-label="Exames para os quais a plataforma prepara"
+            >
+              <li>ENEM</li>
+              <li>Fuvest</li>
+              <li>Unicamp</li>
+              <li>Vestibulares estaduais</li>
+            </ul>
+          </div>
+
+          <div class="hero-figura">
+            <img
+              src="img/banner-educai-900.webp"
+              srcset="
+                img/banner-educai-600.webp   600w,
+                img/banner-educai-900.webp   900w,
+                img/banner-educai-1223.webp 1223w
+              "
+              sizes="(min-width: 64em) 55vw, 100vw"
+              alt="Estudante sorridente, com fones de ouvido, estudando no notebook ao lado de ícones de gráfico de desempenho e de inteligência artificial."
+              width="1223"
+              height="793"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- BENEFÍCIOS -->
+      <section
+        class="secao"
+        id="beneficios"
+        aria-labelledby="beneficios-titulo"
+      >
+        <div class="container">
+          <div class="secao-cabecalho">
+            <p class="etiqueta">Por que a EducAI</p>
+            <h2 id="beneficios-titulo">
+              Tudo o que você precisa para estudar com foco
+            </h2>
+            <p>
+              A inteligência artificial trabalha a seu favor: entende onde você
+              está e mostra o caminho mais curto até a aprovação.
+            </p>
+          </div>
+
+          <ul class="cards" role="list">
+            <li class="card">
+              <div class="card-icone" aria-hidden="true">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  focusable="false"
+                >
+                  <rect x="4" y="7" width="16" height="12" rx="3" />
+                  <path d="M12 3v4M9 12h.01M15 12h.01M9.5 15.5h5" />
+                  <path d="M2 12v3M22 12v3" />
+                </svg>
+              </div>
+              <h3>Tutor com IA</h3>
+              <p>
+                Tire dúvidas e receba explicações personalizadas a qualquer
+                momento, no seu ritmo e com a sua linguagem.
+              </p>
+              <p class="card-rodape">
+                <span class="ponto" aria-hidden="true"></span> Disponível 24
+                horas por dia
+              </p>
+            </li>
+
+            <li class="card">
+              <div class="card-icone" aria-hidden="true">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  focusable="false"
+                >
+                  <rect x="3" y="5" width="18" height="16" rx="3" />
+                  <path d="M3 10h18M8 3v4M16 3v4M8 14h3M8 17h6" />
+                </svg>
+              </div>
+              <h3>Plano de estudos inteligente</h3>
+              <p>
+                Organize sua rotina de acordo com suas dificuldades e objetivos.
+                O plano se ajusta conforme você evolui.
+              </p>
+              <p class="card-rodape">
+                <span class="ponto" aria-hidden="true"></span> Atualizado toda
+                semana
+              </p>
+            </li>
+
+            <li class="card">
+              <div class="card-icone" aria-hidden="true">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  focusable="false"
+                >
+                  <path d="M3 3v18h18" />
+                  <path d="M7 15l4-4 3 3 5-6" />
+                  <path d="M15 8h4v4" />
+                </svg>
+              </div>
+              <h3>Simulados e análise de desempenho</h3>
+              <p>
+                Acompanhe sua evolução e descubra quais conteúdos precisam de
+                mais atenção antes da prova.
+              </p>
+              <p class="card-rodape">
+                <span class="ponto" aria-hidden="true"></span> Relatórios por
+                matéria
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- PROVA SOCIAL -->
+      <section
+        class="secao secao-lavanda"
+        id="resultados"
+        aria-labelledby="resultados-titulo"
+      >
+        <div class="container">
+          <div class="secao-cabecalho">
+            <p class="etiqueta etiqueta-branca">Resultados</p>
+            <h2 id="resultados-titulo">
+              Histórias de quem já estuda com a EducAI
+            </h2>
+            <p class="aviso">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v5M12 16h.01" stroke-linecap="round" />
+              </svg>
+              Protótipo: números, nomes e depoimentos desta seção são fictícios
+              e meramente ilustrativos.
+            </p>
+          </div>
+
+          <ul
+            class="indicadores"
+            role="list"
+            aria-label="Indicadores de resultados (dados fictícios)"
+          >
+            <li class="indicador">
+              <span class="indicador-numero">+12 mil</span>
+              <span class="indicador-texto">estudantes ativos</span>
+            </li>
+            <li class="indicador">
+              <span class="indicador-numero">87%</span>
+              <span class="indicador-texto"
+                >melhoraram a nota nos simulados</span
+              >
+            </li>
+            <li class="indicador">
+              <span class="indicador-numero">+120</span>
+              <span class="indicador-texto">pontos de média no ENEM</span>
+            </li>
+            <li class="indicador">
+              <span class="indicador-numero">4,8/5</span>
+              <span class="indicador-texto">avaliação dos alunos</span>
+            </li>
+          </ul>
+
+          <ul class="depoimentos" role="list">
+            <li>
+              <figure class="depoimento">
+                <blockquote>
+                  <p>
+                    “O tutor com IA me explicava a mesma questão de três jeitos
+                    diferentes até eu entender. Matemática deixou de ser meu
+                    pesadelo.”
+                  </p>
+                </blockquote>
+                <figcaption>
+                  <span class="avatar" aria-hidden="true">JS</span>
+                  <span>
+                    <strong>Júlia Santos</strong>
+                    <span class="depoimento-info"
+                      >Aprovada em Medicina — 2025</span
+                    >
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="depoimento">
+                <blockquote>
+                  <p>
+                    “Eu trabalhava e estudava. O plano inteligente encaixou o
+                    conteúdo nas minhas noites e eu passei na primeira
+                    tentativa.”
+                  </p>
+                </blockquote>
+                <figcaption>
+                  <span class="avatar avatar-laranja" aria-hidden="true"
+                    >RL</span
+                  >
+                  <span>
+                    <strong>Rafael Lima</strong>
+                    <span class="depoimento-info"
+                      >Aprovado em Engenharia de Software — 2025</span
+                    >
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="depoimento">
+                <blockquote>
+                  <p>
+                    “Os relatórios dos simulados mostraram que eu perdia pontos
+                    em Química. Foquei nisso e subi mais de 100 pontos.”
+                  </p>
+                </blockquote>
+                <figcaption>
+                  <span class="avatar avatar-escuro" aria-hidden="true"
+                    >AC</span
+                  >
+                  <span>
+                    <strong>Ana Carolina</strong>
+                    <span class="depoimento-info"
+                      >Aprovada em Direito — 2025</span
+                    >
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="secao" id="faq" aria-labelledby="faq-titulo">
+        <div class="container">
+          <div class="secao-cabecalho">
+            <p class="etiqueta">Dúvidas</p>
+            <h2 id="faq-titulo">Perguntas frequentes</h2>
+          </div>
+
+          <div class="faq">
+            <details>
+              <summary>
+                Como a inteligência artificial personaliza meus estudos?
+              </summary>
+              <div class="faq-resposta">
+                <p>
+                  A IA analisa suas respostas nos exercícios e simulados,
+                  identifica os conteúdos em que você tem mais dificuldade e
+                  reorganiza o seu plano para priorizar o que mais aumenta a sua
+                  nota.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>O tutor com IA substitui os professores?</summary>
+              <div class="faq-resposta">
+                <p>
+                  Não. As aulas são gravadas por professores especialistas. O
+                  tutor com IA complementa as aulas, respondendo dúvidas na hora
+                  e explicando o conteúdo de formas diferentes.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Como acesso as aulas?</summary>
+              <div class="faq-resposta">
+                <p>
+                  Pelo navegador do computador ou do celular, a qualquer hora.
+                  Basta entrar com seu e-mail e senha; o seu progresso fica
+                  salvo em todos os dispositivos.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Como funcionam os simulados?</summary>
+              <div class="faq-resposta">
+                <p>
+                  Os simulados seguem o formato do ENEM e dos principais
+                  vestibulares. Ao terminar, você recebe um relatório com
+                  acertos por matéria, tempo por questão e sugestões do que
+                  revisar.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Quais planos estão disponíveis?</summary>
+              <div class="faq-resposta">
+                <p>
+                  Há opções mensal, semestral e anual. Todas incluem tutor com
+                  IA, plano de estudos e simulados; os planos mais longos têm
+                  desconto e correção de redação ilimitada.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Posso cancelar quando quiser?</summary>
+              <div class="faq-resposta">
+                <p>
+                  Sim. O cancelamento é feito pela própria plataforma, sem
+                  burocracia, e você mantém o acesso até o fim do período já
+                  pago.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORMULÁRIO -->
+      <section
+        class="secao secao-roxa"
+        id="comecar"
+        aria-labelledby="comecar-titulo"
+      >
+        <div class="container form-grid">
+          <div class="form-texto">
+            <h2 id="comecar-titulo">Comece hoje a sua preparação</h2>
+            <p>
+              Preencha seus dados e receba seu primeiro plano de estudos
+              personalizado. Leva menos de um minuto.
+            </p>
+            <ul class="lista-check" role="list">
+              <li>Diagnóstico inicial com IA</li>
+              <li>Plano de estudos para o seu curso</li>
+              <li>Acesso ao primeiro simulado</li>
+            </ul>
+          </div>
+
+          <form
+            class="form-card"
+            id="form-inscricao"
+            action="#"
+            method="post"
+            novalidate
+          >
+            <p class="form-obrigatorio">Todos os campos são obrigatórios.</p>
+
+            <div class="campo">
+              <label for="nome">Nome completo</label>
+              <input
+                id="nome"
+                name="nome"
+                type="text"
+                autocomplete="name"
+                required
+                minlength="3"
+                aria-describedby="erro-nome"
+              />
+              <span class="erro" id="erro-nome"></span>
+            </div>
+
+            <div class="campo">
+              <label for="email">E-mail</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                inputmode="email"
+                required
+                aria-describedby="dica-email erro-email"
+              />
+              <span class="dica" id="dica-email"
+                >Exemplo: nome@exemplo.com</span
+              >
+              <span class="erro" id="erro-email"></span>
+            </div>
+
+            <div class="campo">
+              <label for="curso">Curso desejado</label>
+              <select
+                id="curso"
+                name="curso"
+                required
+                aria-describedby="erro-curso"
+              >
+                <option value="">Selecione um curso</option>
+                <option>Medicina</option>
+                <option>Direito</option>
+                <option>Engenharias</option>
+                <option>Computação e TI</option>
+                <option>Psicologia</option>
+                <option>Administração</option>
+                <option>Arquitetura e Urbanismo</option>
+                <option>Outro curso</option>
+              </select>
+              <span class="erro" id="erro-curso"></span>
+            </div>
+
+            <button class="btn btn-primario btn-grande btn-bloco" type="submit">
+              Quero começar a estudar
+            </button>
+
+            <div
+              class="form-status"
+              id="form-status"
+              role="status"
+              aria-live="polite"
+            ></div>
+
+            <p class="form-nota">
+              Protótipo acadêmico: os dados não são enviados a nenhum servidor,
+              ficam salvos apenas neste navegador (localStorage).
+            </p>
+            <p class="form-contador" id="form-contador" hidden></p>
+            <button class="btn-link" type="button" id="limpar-dados" hidden>
+              Apagar dados salvos neste navegador
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="brand brand-footer">
+          <img
+            class="logo"
+            src="img/logo-educai-branca.webp"
+            alt="EducAI"
+            width="131"
+            height="44"
+            loading="lazy"
+          />
+        </p>
+        <p class="slogan">Inteligência artificial, conquistas reais.</p>
+        <p class="footer-copy">
+          © 2026 EducAI. Marca fictícia criada para fins educacionais — Vem Ser
+          DBC.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
