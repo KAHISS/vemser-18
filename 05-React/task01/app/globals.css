@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@custom-variant alto-contraste (html[data-contraste="alto"] &);
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+/*
+ * Alto contraste: troca a paleta inteira, sem mexer nos componentes.
+ * Fundo preto, texto branco, destaques e links em amarelo.
+ * "white" vira preto porque é o fundo dos cards e o texto sobre os botões azuis.
+ * Todo texto passa de 7:1 (WCAG 1.4.6, AAA) e as bordas, de 3:1 (1.4.11).
+ */
+html[data-contraste="alto"] {
+  color-scheme: dark;
+
+  --color-white: #000000;
+  --color-blue-50: #000000;
+  --color-blue-100: #1f1f1f;
+  --color-blue-200: #ffffff;
+  --color-blue-300: #ffffff;
+  --color-blue-500: #ffff00;
+  --color-blue-600: #ffff00;
+  --color-blue-700: #ffff00;
+  --color-blue-800: #ffff00;
+  --color-blue-900: #ffffff;
+  --color-blue-950: #ffffff;
+  --color-slate-600: #ffffff;
+  --color-slate-700: #ffffff;
+}
+
+/* Foco sempre visível no teclado (WCAG 2.4.7). */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-blue-700);
+    outline-offset: 2px;
+  }
+}
+
+/* Com a fonte ampliada, palavras longas quebram em vez de vazar (WCAG 1.4.4). */
+body {
+  overflow-wrap: break-word;
+}
+
+/* E o cabeçalho deixa de ser fixo, para não cobrir o conteúdo (WCAG 2.4.11). */
+html:is([data-fonte="150"], [data-fonte="175"], [data-fonte="200"]) body > header {
+  position: static;
+}
