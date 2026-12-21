@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="PokéLoja: pesquise um Pokémon pelo nome, veja os atributos e o preço e faça o pedido pelo site.">
+    <title>PokéLoja | Pokémon à venda</title>
+    <link rel="icon" href="img/pokebola.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <a class="pular-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+    <header class="cabecalho" id="topo">
+        <div class="container cabecalho-conteudo">
+            <a class="logo" href="index.html">
+                <img src="img/pokebola.svg" alt="" width="40" height="40">
+                <span>PokéLoja</span>
+            </a>
+
+            <nav aria-label="Principal">
+                <!-- role="list" mantém a lista anunciada no VoiceOver mesmo sem marcadores -->
+                <ul class="menu" role="list">
+                    <li><a href="#busca">Buscar Pokémon</a></li>
+                    <li><a href="#como-comprar">Como comprar</a></li>
+                    <li><a href="#duvidas">Dúvidas</a></li>
+                    <li><a href="#pedido">Fazer pedido</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+        <section class="destaque" aria-labelledby="titulo-destaque">
+            <div class="container destaque-conteudo">
+                <div>
+                    <h1 id="titulo-destaque">Encontre o Pokémon que combina com você</h1>
+                    <p>Pesquise pelo nome e veja os atributos e o preço. Todos chegam com Pokébola e guia de cuidados.
+                    </p>
+                    <a class="botao botao-claro" href="#busca">Buscar Pokémon</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao" id="busca" aria-labelledby="titulo-busca">
+            <div class="container container-estreito">
+                <h2 id="titulo-busca">Buscar Pokémon</h2>
+
+                <form class="busca" id="form-busca" role="search" aria-labelledby="titulo-busca">
+                    <div class="campo">
+                        <label for="busca-nome">Nome do Pokémon</label>
+                        <input type="search" id="busca-nome" name="busca" autocomplete="off" spellcheck="false"
+                            aria-describedby="ajuda-busca" required>
+                    </div>
+                    <button class="botao" type="submit">Buscar</button>
+                </form>
+                <p class="ajuda" id="ajuda-busca">Exemplo: Pikachu. O preço é a soma dos atributos do Pokémon, a
+                    R$&nbsp;1,00 por ponto.</p>
+
+                <!-- role="status" faz o leitor de tela anunciar o andamento da busca -->
+                <p class="busca-mensagem" id="mensagem-busca" role="status"></p>
+                <div id="resultado-busca"></div>
+            </div>
+        </section>
+
+        <section class="secao secao-alternada" id="como-comprar" aria-labelledby="titulo-como-comprar">
+            <div class="container">
+                <h2 id="titulo-como-comprar">Como comprar</h2>
+                <ol class="passos">
+                    <li>
+                        <h3>Pesquise pelo nome</h3>
+                        <p>Veja o tipo, os atributos e o preço e clique em Comprar.</p>
+                    </li>
+                    <li>
+                        <h3>Preencha o pedido</h3>
+                        <p>O Pokémon já vem selecionado. Informe seu nome, seu e-mail e a quantidade.</p>
+                    </li>
+                    <li>
+                        <h3>Revise e envie</h3>
+                        <p>Confira os dados antes de enviar. Você pode corrigir qualquer campo.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="secao" id="duvidas" aria-labelledby="titulo-duvidas">
+            <div class="container container-estreito">
+                <h2 id="titulo-duvidas">Dúvidas frequentes</h2>
+                <details>
+                    <summary>O que vem junto com o Pokémon?</summary>
+                    <p>Uma Pokébola e um guia de cuidados com dicas de alimentação, treino e descanso.</p>
+                </details>
+                <details>
+                    <summary>Qual Pokémon é indicado para iniciantes?</summary>
+                    <p>Bulbasaur, Charmander e Squirtle são as escolhas tradicionais de quem está começando. Eevee
+                        também se adapta bem.</p>
+                </details>
+                <details>
+                    <summary>Posso pedir mais de um?</summary>
+                    <p>Sim. Escolha a quantidade no formulário, de 1 a 6. Para levar Pokémon diferentes, envie um pedido
+                        para cada um.</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="secao secao-alternada" id="pedido" aria-labelledby="titulo-pedido">
+            <div class="container container-estreito">
+                <h2 id="titulo-pedido">Fazer pedido</h2>
+                <p>Ao enviar, o WhatsApp abre em uma nova aba com o pedido já escrito, incluindo seu nome e e-mail.
+                    Todos os
+                    campos são obrigatórios.</p>
+                <p>Esta é uma loja de demonstração: nada será cobrado.</p>
+
+                <form class="formulario" id="form-pedido" action="#confirmacao" method="get">
+                    <fieldset>
+                        <legend>Seus dados</legend>
+                        <div class="campo">
+                            <label for="nome">Nome completo</label>
+                            <input type="text" id="nome" name="nome" autocomplete="name" required>
+                        </div>
+                        <div class="campo">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" autocomplete="email"
+                                aria-describedby="ajuda-email" required>
+                            <p class="ajuda" id="ajuda-email">Exemplo: ash@exemplo.com</p>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Seu Pokémon</legend>
+                        <div class="campo">
+                            <label for="pokemon">Pokémon</label>
+                            <select id="pokemon" name="pokemon" aria-describedby="ajuda-pokemon" required>
+                                <option value="">Selecione uma opção</option>
+                            </select>
+                            <p class="ajuda" id="ajuda-pokemon">Para incluir uma opção, <a href="#busca">busque um
+                                    Pokémon</a> e clique em Comprar.</p>
+                        </div>
+                        <div class="campo">
+                            <label for="quantidade">Quantidade</label>
+                            <input type="number" id="quantidade" name="quantidade" min="1" max="6" value="1"
+                                aria-describedby="ajuda-quantidade" required>
+                            <p class="ajuda" id="ajuda-quantidade">De 1 a 6 unidades.</p>
+                        </div>
+                    </fieldset>
+
+                    <div class="campo-checkbox">
+                        <input type="checkbox" id="revisado" name="revisado" value="sim" required>
+                        <label for="revisado">Revisei os dados do pedido</label>
+                    </div>
+
+                    <button class="botao" type="submit">Enviar pedido pelo WhatsApp</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Fica oculta até o envio do formulário (seletor :target no CSS) -->
+        <section class="confirmacao" id="confirmacao" tabindex="-1" aria-labelledby="titulo-confirmacao">
+            <div class="container container-estreito">
+                <h2 id="titulo-confirmacao">Falta enviar a mensagem</h2>
+                <p>Seu pedido está escrito no WhatsApp. Toque em enviar na conversa para concluir.</p>
+                <p>O WhatsApp não abriu? <a id="link-whatsapp" href="https://wa.me/5577999075573" target="_blank"
+                        rel="noopener">Abrir a conversa com o pedido (nova aba)</a></p>
+                <p><a href="index.html">Voltar para o início</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="container">
+            <p>PokéLoja é um projeto de estudo, sem fins comerciais e sem vínculo com a Nintendo ou a The Pokémon
+                Company.</p>
+            <p>Ilustrações obtidas no <a href="https://github.com/PokeAPI/sprites">repositório de imagens da
+                    PokéAPI</a>.</p>
+            <p><a href="#topo">Voltar ao topo</a></p>
+        </div>
+    </footer>
+
+    <script src="js/script.js" defer></script>
+</body>
+
+</html>

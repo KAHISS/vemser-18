@@ -1,0 +1,449 @@
+/* ===== Variáveis ===== */
+:root {
+    --azul-escuro: #16213e;
+    --azul: #24407a;
+    --vermelho: #b3131b;
+    --vermelho-escuro: #8a0d14;
+    --amarelo: #ffd23f;
+    --branco: #ffffff;
+    --fundo-alternado: #eef2f9;
+    --texto: #1c2333;
+    --texto-suave: #4a5368;
+    --borda: #cbd3e1;
+    --borda-campo: #5f6980;
+    --raio: 0.75rem;
+}
+
+/* ===== Base ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--branco);
+    color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0 0 1rem;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(2rem, 1.4rem + 2.8vw, 3.25rem);
+}
+
+h2 {
+    font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+p {
+    margin: 0 0 1rem;
+}
+
+a {
+    color: var(--azul);
+}
+
+/* Foco visível em fundos claros e escuros: contorno escuro + halo amarelo */
+:focus-visible {
+    outline: 3px solid var(--azul-escuro);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 8px var(--amarelo);
+}
+
+/* Destinos de âncora recebem foco só para orientar a leitura */
+main:focus,
+.confirmacao:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.container {
+    width: min(100% - 2rem, 72rem);
+    margin-inline: auto;
+}
+
+.container-estreito {
+    max-width: 44rem;
+}
+
+.pular-link {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 1;
+    padding: 0.75rem 1rem;
+    background-color: var(--branco);
+    color: var(--azul-escuro);
+    font-weight: 700;
+    transform: translateY(-200%);
+}
+
+.pular-link:focus {
+    transform: translateY(0);
+}
+
+.botao {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid transparent;
+    border-radius: var(--raio);
+    background-color: var(--vermelho);
+    color: var(--branco);
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.botao:hover {
+    background-color: var(--vermelho-escuro);
+    text-decoration: underline;
+}
+
+.botao-claro {
+    background-color: var(--amarelo);
+    color: var(--azul-escuro);
+}
+
+.botao-claro:hover {
+    background-color: var(--branco);
+}
+
+/* ===== Cabeçalho ===== */
+.cabecalho {
+    border-bottom: 1px solid var(--borda);
+}
+
+.cabecalho-conteudo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 0.75rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--azul-escuro);
+    font-size: 1.375rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu a {
+    display: block;
+    padding-block: 0.5rem;
+    color: var(--azul-escuro);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.menu a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+}
+
+/* ===== Destaque ===== */
+.destaque {
+    background-color: var(--azul-escuro);
+    color: var(--branco);
+}
+
+.destaque-conteudo {
+    display: grid;
+    align-items: center;
+    gap: 2rem;
+    padding-block: 3rem;
+}
+
+.destaque p {
+    max-width: 34rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.125rem;
+}
+
+.destaque img {
+    width: min(100%, 24rem);
+    margin-inline: auto;
+}
+
+/* ===== Seções ===== */
+.secao {
+    padding-block: 4rem;
+}
+
+.secao-alternada {
+    background-color: var(--fundo-alternado);
+}
+
+/* ===== Busca ===== */
+.busca {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem;
+}
+
+.busca .campo {
+    flex: 1 1 14rem;
+}
+
+.busca-mensagem {
+    min-height: 1.6em;
+    margin-block: 1.5rem 1rem;
+    font-weight: 600;
+}
+
+/* ===== Card do Pokémon ===== */
+.produto {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+}
+
+.produto-imagem {
+    padding: 1.25rem;
+    background-color: var(--cor-tipo);
+}
+
+.produto-imagem img {
+    width: 15rem;
+    margin-inline: auto;
+}
+
+.produto-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.25rem;
+}
+
+.produto-info h3 {
+    margin-bottom: 0.25rem;
+}
+
+.produto-tipo {
+    margin-bottom: 0.75rem;
+    color: var(--texto-suave);
+    font-size: 0.9375rem;
+}
+
+.produto-dados {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: 0 1.5rem;
+    margin: 0 0 1.25rem;
+}
+
+.produto-dados div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.375rem;
+    border-bottom: 1px solid var(--borda);
+}
+
+.produto-dados dt {
+    color: var(--texto-suave);
+}
+
+.produto-dados dd {
+    margin: 0;
+    font-weight: 700;
+}
+
+.produto-preco {
+    font-size: 1.375rem;
+    font-weight: 800;
+}
+
+/* A cor é só decorativa: o tipo também está escrito no cartão */
+.normal { --cor-tipo: #e8e3d8; }
+.fire { --cor-tipo: #ffd9c2; }
+.water { --cor-tipo: #cbe5fb; }
+.electric { --cor-tipo: #fff0b3; }
+.grass { --cor-tipo: #cfecc8; }
+.ice { --cor-tipo: #d3f4f3; }
+.fighting { --cor-tipo: #f3c6bf; }
+.poison { --cor-tipo: #ecccf0; }
+.ground { --cor-tipo: #ecd6b0; }
+.flying { --cor-tipo: #dce4ff; }
+.psychic { --cor-tipo: #ffccd8; }
+.bug { --cor-tipo: #e2edb0; }
+.rock { --cor-tipo: #ddd3b0; }
+.ghost { --cor-tipo: #dfd5f3; }
+.dragon { --cor-tipo: #c9c8fa; }
+.dark { --cor-tipo: #cfc8c4; }
+.steel { --cor-tipo: #d3dbe3; }
+.fairy { --cor-tipo: #fbd9e8; }
+
+/* ===== Como comprar ===== */
+.passos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1.5rem 3rem;
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.passos li::marker {
+    color: var(--vermelho);
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.passos h3 {
+    margin-bottom: 0.5rem;
+}
+
+/* ===== Dúvidas ===== */
+details {
+    border-bottom: 1px solid var(--borda);
+}
+
+summary {
+    padding-block: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+summary:hover {
+    text-decoration: underline;
+}
+
+/* ===== Formulário ===== */
+.formulario {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+}
+
+fieldset {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 1.25rem;
+    border: 1px solid var(--borda-campo);
+    border-radius: var(--raio);
+    background-color: var(--branco);
+}
+
+legend {
+    padding-inline: 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.campo + .campo {
+    margin-top: 1.25rem;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--borda-campo);
+    border-radius: 0.5rem;
+    background-color: var(--branco);
+    color: var(--texto);
+    font: inherit;
+}
+
+.ajuda {
+    margin: 0.25rem 0 0;
+    color: var(--texto-suave);
+    font-size: 0.9375rem;
+}
+
+.campo-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.campo-checkbox input {
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    accent-color: var(--vermelho);
+}
+
+/* ===== Confirmação ===== */
+.confirmacao {
+    display: none;
+    padding-block: 3rem;
+    border-top: 4px solid #1b6b3a;
+    background-color: #e6f5eb;
+}
+
+.confirmacao:target {
+    display: block;
+}
+
+/* ===== Rodapé ===== */
+.rodape {
+    padding-block: 2rem 1rem;
+    background-color: var(--azul-escuro);
+    color: var(--branco);
+}
+
+.rodape a {
+    color: var(--amarelo);
+}
+
+/* ===== Telas maiores ===== */
+@media (min-width: 48rem) {
+    .destaque-conteudo {
+        grid-template-columns: 3fr 2fr;
+    }
+}
+
+/* ===== Rolagem suave só para quem não pediu menos movimento ===== */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
